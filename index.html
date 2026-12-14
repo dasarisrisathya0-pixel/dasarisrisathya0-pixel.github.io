@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#03040b">
+<title>VOIDSTRIKE // Android App — Neon Twin-Stick Shooter</title>
+<meta name="description" content="VOIDSTRIKE is a neon twin-stick space shooter with solo survival, 2-player Duo Ops, 1v1 duels, friends and a custom hangar. Install the free Android APK.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VOIDSTRIKE — Neon Twin-Stick Shooter for Android">
+<meta property="og:description" content="Solo survival, Duo Ops, 1v1 duels, friends and a custom hangar. Install the signed Android APK.">
+<meta property="og:image" content="https://dasarisrisathya0-pixel.github.io/icons/screenshot-wide.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "VOIDSTRIKE",
+  "description": "A neon twin-stick space shooter with solo survival, 2-player Duo Ops, 1v1 duels, friends and ship customization.",
+  "applicationCategory": "Game",
+  "operatingSystem": "Android 6.0+, Web",
+  "genre": "Twin-stick shooter",
+  "gamePlatform": "Android, Web browser",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+  :root {
+    --bg: #03040b;
+    --bg-2: #050a14;
+    --panel: #07101f;
+    --panel-2: #040812;
+    --line: rgba(103, 247, 255, .13);
+    --line-strong: rgba(103, 247, 255, .34);
+    --cyan: #67f7ff;
+    --mint: #8ffbd8;
+    --pink: #ff3f9c;
+    --violet: #9b8cff;
+    --amber: #ffc95c;
+    --ink: #e8f0ff;
+    --muted: #9aa8c6;
+    --faint: #657494;
+    --sans: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    --wrap: min(1160px, calc(100% - clamp(36px, 8vw, 96px)));
+  }
+  * { box-sizing: border-box; }
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
+  }
+  html, body { max-width: 100%; overflow-x: clip; }
+  body {
+    margin: 0;
+    min-height: 100%;
+    color: var(--ink);
+    background:
+      radial-gradient(1100px 700px at 88% -6%, rgba(255, 63, 156, .12), transparent 62%),
+      radial-gradient(900px 650px at -8% 18%, rgba(103, 247, 255, .10), transparent 58%),
+      radial-gradient(800px 500px at 60% 100%, rgba(155, 140, 255, .07), transparent 60%),
+      linear-gradient(180deg, #03040b 0%, #040713 48%, #03040b 100%);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .55;
+    background-image:
+      radial-gradient(1px 1px at 18% 24%, rgba(255,255,255,.75), transparent 1.5px),
+      radial-gradient(1px 1px at 72% 12%, rgba(103,247,255,.7), transparent 1.5px),
+      radial-gradient(1px 1px at 44% 68%, rgba(255,255,255,.5), transparent 1.5px),
+      radial-gradient(1.5px 1.5px at 88% 52%, rgba(255,63,156,.55), transparent 2px),
+      radial-gradient(1px 1px at 8% 82%, rgba(255,255,255,.4), transparent 1.5px),
+      radial-gradient(1px 1px at 62% 88%, rgba(103,247,255,.4), transparent 1.5px);
+    background-size: 340px 340px, 460px 460px, 390px 390px, 520px 520px, 300px 300px, 430px 430px;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    background: repeating-linear-gradient(180deg, transparent 0 2px, rgba(3, 4, 11, .22) 2px 3px);
+    opacity: .4;
+  }
+  ::selection { background: var(--cyan); color: #03131a; }
+  img { max-width: 100%; }
+  a { color: inherit; }
+  button { font: inherit; }
+  h1, h2, h3, p, figure { margin: 0; }
+  .wrap { width: var(--wrap); margin-inline: auto; position: relative; z-index: 1; }
+  .mono { font-family: var(--mono); }
+  .skip {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 90;
+    padding: 10px 14px;
+    background: var(--cyan);
+    color: #03131a;
+    font: 700 11px var(--mono);
+    transform: translateY(-150%);
+  }
+  .skip:focus { transform: none; }
+
+  /* ---------- header ---------- */
+  .site-head {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    padding: 12px clamp(18px, 4vw, 46px);
+    border-bottom: 1px solid rgba(103, 247, 255, .07);
+    background: rgba(3, 4, 11, .66);
+    backdrop-filter: blur(16px) saturate(130%);
+    -webkit-backdrop-filter: blur(16px) saturate(130%);
+    transition: background .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .site-head.is-scrolled {
+    background: rgba(3, 4, 11, .9);
+    border-bottom-color: rgba(103, 247, 255, .16);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, .35);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    min-width: 0;
+  }
+  .brand img {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(103, 247, 255, .22);
+    flex: none;
+  }
+  .brand strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: .06em;
+    line-height: 1;
+  }
+  .brand small {
+    display: block;
+    margin-top: 4px;
+    color: var(--faint);
+    font: 500 7.5px var(--mono);
+    letter-spacing: .18em;
+    white-space: nowrap;
+  }
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2.6vw, 34px);
+  }
+  .site-nav a {
+    position: relative;
+    color: var(--muted);
+    text-decoration: none;
+    font: 600 9px var(--mono);
+    letter-spacing: .17em;
+    padding: 7px 0;
+  }
+  .site-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: 0;
+    height: 1px;
+    background: var(--cyan);
+    box-shadow: 0 0 8px var(--cyan);
+    transition: right .25s ease;
+  }
+  .site-nav a:hover { color: var(--cyan); }
+  .site-nav a:hover::after { right: 0; }
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 1px solid rgba(103, 247, 255, .4);
+    background: rgba(103, 247, 255, .06);
+    color: var(--cyan);
+    text-decoration: none;
+    font: 700 9px var(--mono);
+    letter-spacing: .16em;
+    transition: background .2s ease, color .2s ease, box-shadow .2s ease;
+  }
+  .nav-cta:hover {
+    background: var(--cyan);
+    color: #03131a;
+    box-shadow: 0 0 24px rgba(103, 247, 255, .28);
+  }
+  .nav-cta svg { width: 14px; height: 14px; }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 58px;
+    padding: 0 20px;
+    border: 1px solid transparent;
+    text-decoration: none;
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: .12em;
+    line-height: 1.25;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease, color .2s ease, filter .2s ease;
+  }
+  .btn svg { flex: none; }
+  .btn b { display: block; font-size: 12px; letter-spacing: .1em; }
+  .btn small {
+    display: block;
+    margin-top: 4px;
+    font-size: 7.5px;
+    font-weight: 600;
+    letter-spacing: .09em;
+    opacity: .68;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: linear-gradient(100deg, var(--cyan), var(--mint));
+    color: #03131a;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%);
+    filter: drop-shadow(0 0 22px rgba(103, 247, 255, .18));
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 0 30px rgba(103, 247, 255, .34));
+  }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-ghost {
+    border-color: rgba(103, 247, 255, .2);
+    background: rgba(7, 16, 31, .52);
+    color: var(--ink);
+  }
+  .btn-ghost:hover {
+    border-color: rgba(103, 247, 255, .58);
+    color: var(--cyan);
+    background: rgba(103, 247, 255, .055);
+  }
+  .btn .arrow {
+    font-size: 18px;
+    line-height: 1;
+    flex: none;
+  }
+  .btn-xl { width: 100%; max-width: 460px; min-height: 74px; padding-inline: 24px; }
+  .btn-xl b { font-size: 14px; }
+  .btn-xl small { font-size: 8px; }
+  .btn-xl .arrow { font-size: 23px; }
+  .btn .dl-icon { width: 24px; height: 24px; }
+
+  .micro {
+    margin-top: 12px;
+    color: var(--faint);
+    font: 500 8px var(--mono);
+    letter-spacing: .12em;
+    line-height: 1.7;
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    padding: clamp(52px, 7.4vw, 104px) 0 clamp(54px, 7.5vw, 96px);
+    overflow: clip;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(103, 247, 255, .035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(103, 247, 255, .035) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(70% 80% at 50% 45%, #000 20%, transparent 78%);
+    mask-image: radial-gradient(70% 80% at 50% 45%, #000 20%, transparent 78%);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+    gap: clamp(36px, 5vw, 70px);
+    align-items: center;
+  }
+  .hero-copy { position: relative; z-index: 2; animation: heroIn .8s cubic-bezier(.2,.7,.2,1) both; }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font: 600 8.5px var(--mono);
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+  .eyebrow .sep { color: var(--faint); }
+  .pulse-dot, .live-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan);
+    animation: dotPulse 2.4s ease-in-out infinite;
+    flex: none;
+  }
+  h1 {
+    margin: 18px 0 0;
+    font-size: clamp(3rem, 7.35vw, 6.4rem);
+    line-height: .82;
+    font-weight: 900;
+    letter-spacing: -.06em;
+    text-transform: uppercase;
+  }
+  h1 .h1-accent {
+    background: linear-gradient(100deg, #eaffff 4%, var(--cyan) 46%, #9d8cff 96%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 26px rgba(103, 247, 255, .18));
+  }
+  .tagline {
+    margin-top: 20px;
+    color: var(--cyan);
+    font: 600 9px var(--mono);
+    letter-spacing: .28em;
+    text-transform: uppercase;
+  }
+  .tagline span { color: var(--pink); padding: 0 9px; }
+  .lede {
+    max-width: 56ch;
+    margin-top: 18px;
+    color: #aab7d1;
+    font-size: clamp(.96rem, 1.25vw, 1.06rem);
+    line-height: 1.75;
+  }
+  .lede b { color: var(--ink); font-weight: 600; }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+    margin-top: 28px;
+  }
+  .hero-actions .btn-primary { flex: 1 1 285px; }
+  .hero-actions .btn-ghost { flex: 0 1 auto; min-width: 172px; }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: start;
+    gap: 0;
+    margin: 30px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hero-stats li {
+    padding: 0 clamp(13px, 2.2vw, 25px);
+    border-left: 1px solid rgba(103, 247, 255, .14);
+  }
+  .hero-stats li:first-child { padding-left: 0; border-left: 0; }
+  .hero-stats b {
+    display: block;
+    color: var(--ink);
+    font: 700 clamp(1.05rem, 1.7vw, 1.35rem) var(--mono);
+    letter-spacing: -.02em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .hero-stats b em { color: var(--cyan); font-style: normal; }
+  .hero-stats b .unit { display: inline; color: inherit; font-size: .6em; letter-spacing: 0; }
+  .hero-stats span {
+    display: block;
+    margin-top: 7px;
+    color: var(--faint);
+    font: 500 7px var(--mono);
+    letter-spacing: .16em;
+    white-space: nowrap;
+  }
+
+  .hero-visual {
+    position: relative;
+    z-index: 1;
+    animation: heroIn .9s .12s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .screen-frame {
+    position: relative;
+    border: 1px solid rgba(103, 247, 255, .34);
+    background: #040812;
+    box-shadow:
+      0 34px 90px -20px rgba(0, 0, 0, .9),
+      0 0 50px rgba(103, 247, 255, .08);
+    transform: perspective(1300px) rotateY(-3.5deg) rotateX(1.5deg);
+    transition: transform .6s cubic-bezier(.2,.7,.2,1);
+  }
+  .screen-frame:hover { transform: perspective(1300px) rotateY(-1deg) rotateX(.5deg); }
+  .screen-frame::before, .screen-frame::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+  }
+  .screen-frame::before {
+    top: -1px;
+    left: -1px;
+    border-top: 1px solid var(--cyan);
+    border-left: 1px solid var(--cyan);
+  }
+  .screen-frame::after {
+    right: -1px;
+    bottom: -1px;
+    border-right: 1px solid var(--pink);
+    border-bottom: 1px solid var(--pink);
+  }
+  .frame-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 30px;
+    padding: 0 10px;
+    border-bottom: 1px solid rgba(103, 247, 255, .13);
+    background: rgba(7, 16, 31, .9);
+    color: var(--faint);
+    font: 500 7px var(--mono);
+    letter-spacing: .14em;
+    white-space: nowrap;
+  }
+  .frame-bar .lights { display: flex; gap: 4px; }
+  .frame-bar .lights i { width: 4px; height: 4px; border-radius: 50%; background: #32415c; }
+  .frame-bar .lights i:first-child { background: var(--pink); }
+  .frame-bar .lights i:nth-child(2) { background: var(--amber); }
+  .frame-bar .lights i:nth-child(3) { background: var(--cyan); }
+  .frame-bar .feed { margin-left: auto; color: #8b9ab8; }
+  .frame-bar .rec { color: var(--pink); }
+  .screen-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 735;
+    object-fit: cover;
+    filter: saturate(1.08) contrast(1.03);
+  }
+  .float-card {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 12px;
+    border: 1px solid rgba(103, 247, 255, .25);
+    background: rgba(4, 9, 18, .93);
+    box-shadow: 0 16px 42px rgba(0, 0, 0, .55);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+    font-family: var(--mono);
+    animation: floatY 5.5s ease-in-out infinite alternate;
+  }
+  .float-card b {
+    display: block;
+    font-size: 10px;
+    letter-spacing: .12em;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .float-card small {
+    display: block;
+    margin-top: 3px;
+    color: var(--faint);
+    font-size: 6.5px;
+    letter-spacing: .13em;
+    line-height: 1.3;
+  }
+  .float-card .mini-label { color: var(--cyan); font-size: 7px; letter-spacing: .14em; }
+  .float-card.card-a { top: -21px; right: 14px; animation-delay: -1.2s; }
+  .float-card.card-b { bottom: 34px; left: -24px; animation-delay: -2.6s; }
+  .float-card.card-c { top: 43%; right: -28px; animation-delay: -3.8s; }
+  .float-card .live-dot { width: 7px; height: 7px; }
+  .hero-scroll {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    margin-top: clamp(38px, 5.5vw, 64px);
+    color: var(--faint);
+    font: 500 7px var(--mono);
+    letter-spacing: .22em;
+  }
+  .hero-scroll i {
+    position: relative;
+    display: block;
+    width: 1px;
+    height: 30px;
+    background: linear-gradient(var(--cyan), transparent);
+    overflow: hidden;
+  }
+  .hero-scroll i::after {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 1px;
+    height: 100%;
+    background: var(--cyan);
+    animation: scrollLine 2.2s ease-in-out infinite;
+  }
+
+  /* ---------- ticker ---------- */
+  .ticker {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    border-top: 1px solid rgba(103, 247, 255, .1);
+    border-bottom: 1px solid rgba(103, 247, 255, .1);
+    background: rgba(7, 16, 31, .5);
+  }
+  .ticker-track { display: flex; width: max-content; animation: ticker 38s linear infinite; }
+  .ticker:hover .ticker-track { animation-play-state: paused; }
+  .ticker-group { display: flex; align-items: center; flex: none; padding: 11px 0; }
+  .ticker-group span {
+    color: #94a4c2;
+    font: 600 7.5px var(--mono);
+    letter-spacing: .22em;
+    white-space: nowrap;
+  }
+  .ticker-group i {
+    color: var(--pink);
+    font-style: normal;
+    font-size: 7px;
+    padding: 0 22px;
+    opacity: .8;
+  }
+
+  /* ---------- sections ---------- */
+  .section { position: relative; z-index: 1; padding: clamp(64px, 8.5vw, 118px) 0; scroll-margin-top: 84px; }
+  .section + .section { border-top: 1px solid rgba(103, 247, 255, .07); }
+  .section-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: clamp(30px, 4.6vw, 52px);
+  }
+  .section-num {
+    flex: none;
+    margin-top: 5px;
+    padding: 6px 7px;
+    border: 1px solid rgba(103, 247, 255, .28);
+    color: var(--cyan);
+    font: 700 9px var(--mono);
+    letter-spacing: .08em;
+    line-height: 1;
+  }
+  .kicker {
+    color: var(--pink);
+    font: 600 8px var(--mono);
+    letter-spacing: .22em;
+    text-transform: uppercase;
+  }
+  .section h2 {
+    margin-top: 10px;
+    font-size: clamp(1.95rem, 4.3vw, 3.7rem);
+    font-weight: 900;
+    line-height: .94;
+    letter-spacing: -.045em;
+    text-transform: uppercase;
+  }
+  .section h2 em { color: var(--cyan); font-style: normal; text-shadow: 0 0 32px rgba(103, 247, 255, .2); }
+  .section h2 .pink { color: var(--pink); }
+  .section-intro {
+    max-width: 62ch;
+    margin: -22px 0 34px 34px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  /* ---------- about ---------- */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.12fr .88fr;
+    gap: clamp(30px, 5vw, 66px);
+    align-items: start;
+  }
+  .about-copy .lead {
+    color: #d4e2f8;
+    font-size: clamp(1.05rem, 1.55vw, 1.24rem);
+    line-height: 1.66;
+    letter-spacing: -.012em;
+  }
+  .about-copy p + p { margin-top: 16px; }
+  .about-copy p { color: var(--muted); line-height: 1.78; }
+  .about-copy p b { color: var(--ink); font-weight: 600; }
+  .spec-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+    background: rgba(7, 16, 31, .5);
+  }
+  .spec {
+    min-height: 78px;
+    padding: 14px 15px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .spec small {
+    display: block;
+    color: var(--faint);
+    font: 500 7px var(--mono);
+    letter-spacing: .18em;
+  }
+  .spec b {
+    display: block;
+    margin-top: 7px;
+    color: var(--ink);
+    font: 600 10px var(--mono);
+    letter-spacing: .04em;
+    line-height: 1.5;
+  }
+  .spec b.cyan { color: var(--cyan); }
+  .features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+    margin-top: clamp(34px, 5vw, 58px);
+  }
+  .feature {
+    position: relative;
+    padding: 22px 20px 24px;
+    border: 1px solid var(--line);
+    background: linear-gradient(155deg, rgba(7, 16, 31, .82), rgba(4, 8, 18, .94));
+    overflow: hidden;
+  }
+  .feature::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 42px;
+    height: 1px;
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan);
+  }
+  .feature:nth-child(2n)::after { background: var(--pink); box-shadow: 0 0 12px var(--pink); }
+  .feature:nth-child(3n)::after { background: var(--violet); box-shadow: 0 0 12px var(--violet); }
+  .feature .f-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(103, 247, 255, .24);
+    color: var(--cyan);
+    background: rgba(103, 247, 255, .045);
+  }
+  .feature:nth-child(2n) .f-icon { color: var(--pink); border-color: rgba(255, 63, 156, .26); background: rgba(255, 63, 156, .04); }
+  .feature:nth-child(3n) .f-icon { color: var(--violet); border-color: rgba(155, 140, 255, .28); background: rgba(155, 140, 255, .04); }
+  .feature .f-icon svg { width: 19px; height: 19px; }
+  .feature h3 {
+    margin-top: 17px;
+    font: 700 10px var(--mono);
+    letter-spacing: .14em;
+    color: var(--ink);
+  }
+  .feature p { margin-top: 9px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+
+  /* ---------- modes ---------- */
+  .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .mode {
+    --accent: var(--cyan);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 22px 22px;
+    border: 1px solid rgba(103, 247, 255, .14);
+    background:
+      radial-gradient(340px 200px at 15% 0%, rgba(103, 247, 255, .07), transparent 65%),
+      linear-gradient(160deg, rgba(7, 16, 31, .86), rgba(4, 8, 18, .95));
+    overflow: hidden;
+  }
+  .mode::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent 78%);
+  }
+  .mode:nth-child(2) { --accent: var(--pink); border-color: rgba(255, 63, 156, .16); }
+  .mode:nth-child(3) { --accent: var(--violet); border-color: rgba(155, 140, 255, .18); }
+  .mode-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+  .mode-num { color: var(--accent); font: 700 10px var(--mono); letter-spacing: .14em; }
+  .mode-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 5%, transparent);
+  }
+  .mode-icon svg { width: 21px; height: 21px; }
+  .players {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 24px;
+    color: var(--accent);
+    font: 600 7px var(--mono);
+    letter-spacing: .16em;
+  }
+  .players i { display: block; width: 4px; height: 4px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+  .mode h3 {
+    margin-top: 9px;
+    font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+    font-weight: 900;
+    line-height: .96;
+    letter-spacing: -.035em;
+    text-transform: uppercase;
+  }
+  .mode > p { margin-top: 12px; color: var(--muted); font-size: 12px; line-height: 1.72; }
+  .mode ul { margin: 18px 0 0; padding: 15px 0 0; list-style: none; border-top: 1px solid rgba(103, 247, 255, .1); display: grid; gap: 8px; }
+  .mode li { position: relative; padding-left: 13px; color: #b4c1d9; font: 500 8px var(--mono); letter-spacing: .08em; }
+  .mode li::before { content: "◇"; position: absolute; left: 0; top: 0; color: var(--accent); font-size: 8px; }
+  .squad-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 26px;
+    align-items: center;
+    margin-top: 14px;
+    padding: 25px 24px;
+    border: 1px solid rgba(103, 247, 255, .16);
+    background:
+      radial-gradient(500px 220px at 100% 50%, rgba(255, 63, 156, .07), transparent 70%),
+      linear-gradient(120deg, rgba(7, 16, 31, .9), rgba(4, 8, 18, .96));
+  }
+  .squad-card h3 { font-size: clamp(1.2rem, 2.2vw, 1.55rem); font-weight: 900; letter-spacing: -.03em; line-height: 1; text-transform: uppercase; }
+  .squad-card p { max-width: 58ch; margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    border: 1px solid rgba(103, 247, 255, .14);
+    color: #9fadc8;
+    font: 500 7px var(--mono);
+    letter-spacing: .12em;
+    white-space: nowrap;
+  }
+  .chip::before { content: ""; width: 3px; height: 3px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 6px var(--cyan); }
+  .hub-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 8px 10px;
+    border: 1px solid rgba(103, 247, 255, .16);
+    background: rgba(103, 247, 255, .035);
+    color: var(--muted);
+    font: 600 7px var(--mono);
+    letter-spacing: .13em;
+    white-space: nowrap;
+  }
+  .hub-live i { width: 5px; height: 5px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+  .hub-live.is-on { color: var(--cyan); border-color: rgba(103, 247, 255, .28); }
+  .hub-live.is-on i { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); animation: dotPulse 2.4s infinite; }
+  .hub-live.is-off { color: #ff9fb7; border-color: rgba(255, 63, 156, .24); }
+  .hub-live.is-off i { background: var(--pink); box-shadow: 0 0 8px var(--pink); }
+
+  /* ---------- screenshots ---------- */
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .shot {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 1px solid rgba(103, 247, 255, .18);
+    background: #040812;
+    color: inherit;
+    text-align: left;
+    overflow: hidden;
+    cursor: zoom-in;
+    isolation: isolate;
+  }
+  .shot--wide { grid-column: 1 / -1; }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 801;
+    object-fit: cover;
+    transition: transform .55s cubic-bezier(.2,.7,.2,1), filter .4s ease;
+  }
+  .shot--wide img { aspect-ratio: 1200 / 735; }
+  .shot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, transparent 52%, rgba(2, 5, 12, .82) 100%);
+    pointer-events: none;
+  }
+  .shot:hover img { transform: scale(1.025); filter: saturate(1.12); }
+  .shot:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+  .shot-cap {
+    position: absolute;
+    z-index: 2;
+    left: 16px;
+    right: 16px;
+    bottom: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    color: var(--ink);
+    font: 600 8px var(--mono);
+    letter-spacing: .15em;
+    text-shadow: 0 1px 6px #000;
+  }
+  .shot-cap .view {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--cyan);
+    font-size: 7px;
+    opacity: .75;
+    white-space: nowrap;
+  }
+  .shot-cap .view svg { width: 11px; height: 11px; }
+  .shot:hover .shot-cap .view { opacity: 1; }
+  .shot-note {
+    margin-top: 13px;
+    color: var(--faint);
+    font: 500 7px var(--mono);
+    letter-spacing: .12em;
+    text-align: right;
+  }
+
+  /* ---------- controls ---------- */
+  .controls-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .control-panel {
+    padding: 22px;
+    border: 1px solid var(--line);
+    background: linear-gradient(155deg, rgba(7, 16, 31, .8), rgba(4, 8, 18, .94));
+  }
+  .control-panel h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font: 700 10px var(--mono);
+    letter-spacing: .16em;
+    color: var(--ink);
+  }
+  .control-panel h3 svg { width: 17px; height: 17px; color: var(--cyan); }
+  .control-panel .panel-sub { margin-top: 7px; color: var(--faint); font: 500 7px var(--mono); letter-spacing: .1em; }
+  .control-list { display: grid; gap: 0; margin-top: 16px; border-top: 1px solid rgba(103, 247, 255, .09); }
+  .control-row {
+    display: grid;
+    grid-template-columns: 148px 1fr;
+    align-items: center;
+    gap: 14px;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(103, 247, 255, .07);
+  }
+  .control-row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .keys { display: flex; flex-wrap: wrap; gap: 4px; }
+  kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 5px;
+    border: 1px solid rgba(103, 247, 255, .25);
+    border-bottom-color: rgba(103, 247, 255, .42);
+    background: rgba(103, 247, 255, .05);
+    color: #ccefff;
+    font: 600 7.5px var(--mono);
+    letter-spacing: .03em;
+    box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .35);
+  }
+  .control-row .action { color: var(--muted); font: 500 8.5px var(--mono); letter-spacing: .08em; }
+  .control-row .action b { color: var(--ink); font-weight: 600; }
+  .systems { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+  .system {
+    display: flex;
+    gap: 11px;
+    padding: 13px 14px;
+    border: 1px solid rgba(103, 247, 255, .1);
+    background: rgba(7, 16, 31, .45);
+  }
+  .system .s-num { flex: none; color: var(--cyan); font: 700 8px var(--mono); letter-spacing: .06em; padding-top: 2px; }
+  .system b { display: block; color: var(--ink); font: 600 8px var(--mono); letter-spacing: .11em; }
+  .system span { display: block; margin-top: 4px; color: var(--faint); font-size: 10px; line-height: 1.55; }
+
+  /* ---------- install ---------- */
+  .install-section { padding-top: clamp(66px, 9vw, 120px); padding-bottom: clamp(70px, 8vw, 110px); scroll-margin-top: 80px; }
+  .install-shell {
+    position: relative;
+    padding: clamp(24px, 4.6vw, 54px);
+    border: 1px solid rgba(103, 247, 255, .3);
+    background:
+      radial-gradient(750px 420px at 86% 0%, rgba(103, 247, 255, .1), transparent 66%),
+      radial-gradient(520px 360px at 0% 100%, rgba(255, 63, 156, .06), transparent 70%),
+      linear-gradient(155deg, #07111f 0%, #040711 72%);
+    box-shadow: 0 45px 130px -50px rgba(103, 247, 255, .25);
+  }
+  .install-shell::before, .install-shell::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+  }
+  .install-shell::before { top: -1px; left: -1px; border-top: 1px solid var(--cyan); border-left: 1px solid var(--cyan); }
+  .install-shell::after { right: -1px; bottom: -1px; border-right: 1px solid var(--pink); border-bottom: 1px solid var(--pink); }
+  .install-grid {
+    display: grid;
+    grid-template-columns: 1.03fr .97fr;
+    gap: clamp(30px, 5vw, 62px);
+    align-items: start;
+  }
+  .install-copy .kicker { color: var(--cyan); }
+  .install-copy h2 {
+    margin-top: 10px;
+    font-size: clamp(2.35rem, 5.2vw, 4.9rem);
+    font-weight: 900;
+    line-height: .9;
+    letter-spacing: -.055em;
+    text-transform: uppercase;
+  }
+  .install-copy h2 em { color: var(--pink); font-style: normal; text-shadow: 0 0 34px rgba(255, 63, 156, .18); }
+  .install-copy > p { max-width: 48ch; margin-top: 17px; color: var(--muted); font-size: 13px; line-height: 1.75; }
+  .install-copy > p b { color: var(--ink); font-weight: 600; }
+  .install-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 19px; }
+  .install-meta span {
+    padding: 5px 8px;
+    border: 1px solid rgba(103, 247, 255, .17);
+    color: #a9b9d4;
+    font: 600 7px var(--mono);
+    letter-spacing: .13em;
+    white-space: nowrap;
+  }
+  .install-meta span b { color: var(--cyan); font-weight: 600; }
+  .install-cta { margin-top: 24px; }
+  .direct-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    color: var(--faint);
+    font: 500 7.5px var(--mono);
+    letter-spacing: .1em;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .direct-link code { color: var(--cyan); }
+  .direct-link:hover { color: var(--cyan); }
+  .install-note { margin-top: 16px; color: var(--faint); font: 500 7.5px var(--mono); line-height: 1.7; letter-spacing: .07em; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; }
+  .steps li {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 15px;
+    padding: 15px 0;
+    border-top: 1px solid rgba(103, 247, 255, .1);
+  }
+  .steps li:first-child { border-top: 0; padding-top: 0; }
+  .step-num {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 28px;
+    border: 1px solid rgba(103, 247, 255, .3);
+    color: var(--cyan);
+    font: 600 8px var(--mono);
+    letter-spacing: .08em;
+  }
+  .steps b { display: block; color: var(--ink); font: 700 8.5px var(--mono); letter-spacing: .15em; }
+  .steps p { margin-top: 6px; color: var(--muted); font-size: 11px; line-height: 1.68; }
+  .steps p strong { color: var(--ink); font-weight: 600; }
+  .install-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    margin-top: 34px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(103, 247, 255, .12);
+  }
+  .hub-box {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid rgba(103, 247, 255, .15);
+    background: rgba(3, 8, 16, .65);
+  }
+  .hub-box .live-dot { width: 6px; height: 6px; }
+  .hub-box small { display: block; color: var(--faint); font: 500 6.5px var(--mono); letter-spacing: .15em; }
+  .hub-box code {
+    display: block;
+    margin-top: 4px;
+    color: var(--cyan);
+    font: 600 10px var(--mono);
+    letter-spacing: .02em;
+    overflow-wrap: anywhere;
+  }
+  .copy-btn {
+    flex: none;
+    min-height: 30px;
+    padding: 0 10px;
+    border: 1px solid rgba(103, 247, 255, .28);
+    background: transparent;
+    color: var(--cyan);
+    font: 600 7px var(--mono);
+    letter-spacing: .12em;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+  }
+  .copy-btn:hover { background: var(--cyan); color: #03131a; }
+  .install-bottom > p { max-width: 46ch; color: var(--faint); font: 500 7.5px var(--mono); line-height: 1.7; letter-spacing: .07em; }
+  .faq { margin-top: 34px; border-top: 1px solid rgba(103, 247, 255, .12); }
+  .faq h3 { margin: 22px 0 4px; color: var(--ink); font: 700 9px var(--mono); letter-spacing: .18em; }
+  details { border-bottom: 1px solid rgba(103, 247, 255, .09); }
+  summary {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 15px 26px 15px 0;
+    color: #cbd9ee;
+    font: 500 9px var(--mono);
+    letter-spacing: .08em;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+";
+    position: absolute;
+    right: 2px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--cyan);
+    font: 500 16px var(--mono);
+    transition: transform .2s ease;
+  }
+  details[open] summary { color: var(--ink); }
+  details[open] summary::after { content: "−"; }
+  details p { padding: 0 26px 16px 0; color: var(--muted); font-size: 11px; line-height: 1.72; }
+  details p code { color: var(--cyan); font: 500 10px var(--mono); overflow-wrap: anywhere; }
+  .alt-play {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(103, 247, 255, .1);
+  }
+  .alt-play p { color: var(--faint); font: 500 8px var(--mono); letter-spacing: .08em; }
+  .alt-play a { color: var(--cyan); font: 600 8px var(--mono); letter-spacing: .12em; text-decoration: none; border-bottom: 1px solid rgba(103, 247, 255, .3); padding-bottom: 2px; }
+  .alt-play a:hover { color: var(--ink); border-color: var(--ink); }
+
+  /* ---------- footer ---------- */
+  .site-foot {
+    position: relative;
+    z-index: 1;
+    padding: 34px 0 calc(40px + env(safe-area-inset-bottom));
+    border-top: 1px solid rgba(103, 247, 255, .08);
+    background: rgba(2, 5, 12, .55);
+  }
+  .foot-grid {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .foot-brand { display: flex; align-items: center; gap: 10px; }
+  .foot-brand img { width: 28px; height: 28px; border-radius: 7px; opacity: .85; }
+  .foot-brand b { display: block; font-size: 12px; font-weight: 900; letter-spacing: .1em; }
+  .foot-brand small { display: block; margin-top: 3px; color: var(--faint); font: 500 6.5px var(--mono); letter-spacing: .14em; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+  .foot-links a { color: var(--faint); font: 500 7.5px var(--mono); letter-spacing: .12em; text-decoration: none; }
+  .foot-links a:hover { color: var(--cyan); }
+  .foot-legal {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 26px;
+    padding-top: 17px;
+    border-top: 1px solid rgba(103, 247, 255, .07);
+    color: #4f5d78;
+    font: 500 6.5px var(--mono);
+    letter-spacing: .08em;
+    line-height: 1.7;
+  }
+
+  /* ---------- mobile install bar ---------- */
+  .mobile-install {
+    position: fixed;
+    z-index: 45;
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 12px;
+    border: 1px solid rgba(103, 247, 255, .38);
+    background: rgba(4, 10, 20, .95);
+    box-shadow: 0 18px 54px rgba(0, 0, 0, .68);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    text-decoration: none;
+    color: var(--ink);
+    opacity: 0;
+    transform: translateY(22px);
+    pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease;
+  }
+  .mobile-install.visible { opacity: 1; transform: none; pointer-events: auto; }
+  .mobile-install b { display: block; font: 700 11px var(--mono); letter-spacing: .09em; }
+  .mobile-install small { display: block; margin-top: 3px; color: var(--faint); font: 500 6.5px var(--mono); letter-spacing: .12em; }
+  .mobile-install .bar-cta {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 11px;
+    background: var(--cyan);
+    color: #03131a;
+    font: 700 8px var(--mono);
+    letter-spacing: .12em;
+  }
+
+  /* ---------- dialog + toast ---------- */
+  .lightbox {
+    width: min(1120px, 94vw);
+    max-height: 92vh;
+    margin: auto;
+    padding: 0;
+    border: 1px solid rgba(103, 247, 255, .3);
+    background: #040812;
+    color: var(--ink);
+    box-shadow: 0 40px 140px rgba(0, 0, 0, .8);
+  }
+  .lightbox::backdrop { background: rgba(2, 4, 10, .87); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .lb-inner { position: relative; padding: 12px; }
+  .lb-inner img { display: block; width: 100%; max-height: 78vh; object-fit: contain; background: #02050b; }
+  .lb-inner p { padding: 11px 4px 2px; color: var(--muted); font: 500 8px var(--mono); letter-spacing: .13em; }
+  .lb-close {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(103, 247, 255, .35);
+    background: rgba(4, 10, 20, .86);
+    color: var(--ink);
+    font: 400 20px/1 var(--mono);
+    cursor: pointer;
+  }
+  .lb-close:hover { background: var(--cyan); color: #03131a; }
+  .no-scroll { overflow: hidden; }
+  .toast {
+    position: fixed;
+    z-index: 70;
+    left: 50%;
+    bottom: calc(26px + env(safe-area-inset-bottom));
+    padding: 11px 14px;
+    border: 1px solid rgba(103, 247, 255, .3);
+    background: rgba(4, 10, 20, .96);
+    color: var(--cyan);
+    font: 600 8px var(--mono);
+    letter-spacing: .14em;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate(-50%, 16px);
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- reveal ---------- */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);
+  }
+  .js [data-reveal].in { opacity: 1; transform: none; }
+
+  /* ---------- animations ---------- */
+  @keyframes heroIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes dotPulse { 50% { opacity: .35; } }
+  @keyframes floatY { from { transform: translateY(-3px); } to { transform: translateY(4px); } }
+  @keyframes scrollLine { 0% { top: -100%; } 65%, 100% { top: 100%; } }
+  @keyframes ticker { to { transform: translateX(-50%); } }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1080px) {
+    .hero-stats li { padding-inline: 15px; }
+    .float-card.card-c { display: none; }
+  }
+  @media (max-width: 960px) {
+    .site-nav { display: none; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-copy { max-width: 650px; }
+    .hero-visual { width: min(100%, 640px); margin-top: 14px; }
+    .hero-scroll { display: none; }
+    .screen-frame { transform: none; }
+    .float-card.card-a { right: 10px; }
+    .float-card.card-b { left: 10px; bottom: 26px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .features { grid-template-columns: repeat(2, 1fr); }
+    .modes { grid-template-columns: 1fr; }
+    .mode { padding: 22px; }
+    .squad-card { grid-template-columns: 1fr; }
+    .controls-grid { grid-template-columns: 1fr; }
+    .systems { grid-template-columns: repeat(2, 1fr); }
+    .install-grid { grid-template-columns: 1fr; }
+    .install-copy h2 { font-size: clamp(2.4rem, 7vw, 4rem); }
+  }
+  @media (max-width: 720px) {
+    :root { --wrap: calc(100% - 36px); }
+    .site-head { padding-inline: 16px; }
+    .brand small { display: none; }
+    .nav-cta { min-height: 34px; padding-inline: 11px; font-size: 8px; }
+    .hero { padding-top: 38px; }
+    h1 { margin-top: 14px; }
+    .hero-actions { flex-direction: column; align-items: stretch; }
+    .hero-actions .btn-primary, .hero-actions .btn-ghost { flex: none; width: 100%; }
+    .hero-stats { grid-template-columns: 1fr 1fr; gap: 14px 0; margin-top: 25px; }
+    .hero-stats li { padding: 0 14px; }
+    .hero-stats li:nth-child(odd) { padding-left: 0; border-left: 0; }
+    .hero-stats li:nth-child(n + 3) { padding-top: 13px; border-top: 1px solid rgba(103, 247, 255, .1); }
+    .hero-stats span { white-space: normal; }
+    .float-card { display: none; }
+    .features { grid-template-columns: 1fr; }
+    .shots { grid-template-columns: 1fr; }
+    .shot--wide { grid-column: auto; }
+    .section-intro { margin-left: 0; margin-top: -18px; }
+    .section-head { gap: 12px; }
+    .section-num { font-size: 8px; }
+    .control-row { grid-template-columns: 132px 1fr; }
+    .systems { grid-template-columns: 1fr; }
+    .install-bottom { flex-direction: column; align-items: stretch; }
+    .install-bottom > p { max-width: none; }
+    .hub-box { justify-content: space-between; }
+    .mobile-install { display: flex; }
+    .site-foot { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+    .toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
+  }
+  @media (max-width: 460px) {
+    .eyebrow { font-size: 7.5px; letter-spacing: .13em; }
+    .tagline { font-size: 8px; letter-spacing: .2em; }
+    .tagline span { padding: 0 5px; }
+    .lede { font-size: .93rem; }
+    .section h2 { font-size: 1.75rem; }
+    .install-copy h2 { font-size: 2.15rem; }
+    .btn-xl { padding-inline: 16px; }
+    .btn-xl b { font-size: 12px; }
+    .btn-xl small { font-size: 7px; }
+    .mode h3 { font-size: 1.45rem; }
+    .control-row { grid-template-columns: 118px 1fr; gap: 10px; }
+    kbd { min-width: 20px; height: 21px; font-size: 7px; }
+    .step-num { width: 30px; }
+    .steps li { grid-template-columns: 34px 1fr; gap: 12px; }
+    .hub-box { flex-wrap: wrap; }
+    .copy-btn { margin-left: auto; }
+    .foot-legal { flex-direction: column; gap: 8px; }
+  }
+
+  /* ---------- reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+    }
+    .js [data-reveal] { opacity: 1 !important; transform: none !important; }
+    .ticker-track { animation: none; }
+    .float-card { animation: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">SKIP TO CONTENT</a>
+
+<header class="site-head" id="siteHead">
+  <a class="brand" href="#top" aria-label="VOIDSTRIKE home">
+    <img src="icons/icon-192.png" alt="" width="34" height="34">
+    <span class="brand-text">
+      <strong>VOIDSTRIKE</strong>
+      <small>ANDROID DECK // BUILD 1.0.0</small>
+    </span>
+  </a>
+  <nav class="site-nav" aria-label="Page sections">
+    <a href="#game">THE GAME</a>
+    <a href="#modes">MODES</a>
+    <a href="#screens">SCREENS</a>
+    <a href="#install">INSTALL</a>
+  </nav>
+  <a class="nav-cta" href="VOIDSTRIKE.apk" download="VOIDSTRIKE.apk">
+    GET APK
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
+  </a>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse-dot"></span> ANDROID BUILD 1.0.0 <span class="sep">//</span> FREE WEB MIRROR</p>
+        <h1 id="heroTitle">VOID<span class="h1-accent">STRIKE</span></h1>
+        <p class="tagline">THE LAST LIGHT <span>◆</span> BETWEEN THE STARS</p>
+        <p class="lede">A neon twin-stick space shooter built for quick solo runs, two-player <b>Duo Ops</b> and head-to-head <b>1v1 duels</b>. Customize your ship, fly with friends, and install the full game on Android from one signed APK.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="VOIDSTRIKE.apk" download="VOIDSTRIKE.apk" data-install>
+            <svg class="dl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
+            <span><b>INSTALL ANDROID APP</b><small>APK · <span data-apk-size>0.82 MB</span> · ANDROID 6.0+</small></span>
+            <span class="arrow" aria-hidden="true">↓</span>
+          </a>
+          <a class="btn btn-ghost" href="#screens">SEE THE GAME <span class="arrow" aria-hidden="true">&darr;</span></a>
+        </div>
+        <p class="micro">NO APP STORE · NO CERTIFICATE · SIGNED LOCALLY // FREE WEB MIRROR</p>
+        <ul class="hero-stats">
+          <li><b>3</b><span>GAME MODES</span></li>
+          <li><b>2</b><span>ONLINE PILOTS</span></li>
+          <li><b>0.82<span class="unit"> MB</span></b><span>APK SIZE</span></li>
+          <li><b><em>YES</em></b><span>OFFLINE SOLO</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <div class="screen-frame">
+          <div class="frame-bar">
+            <span class="lights"><i></i><i></i><i></i></span>
+            <span>VOIDSTRIKE // LIVE FEED</span>
+            <span class="feed">SECTOR 07</span>
+            <span class="rec">● REC</span>
+          </div>
+          <img src="icons/screenshot-wide.png" alt="VOIDSTRIKE gameplay: the Harvester boss destroyed in a neon asteroid field" width="1200" height="735" fetchpriority="high">
+        </div>
+        <div class="float-card card-a">
+          <span class="mini-label">BUILD</span>
+          <div><b>1.0.0</b><small>SIGNED APK</small></div>
+        </div>
+        <div class="float-card card-b">
+          <span class="live-dot"></span>
+          <div><b>APK READY</b><small>OFFLINE SOLO INSIDE</small></div>
+        </div>
+        <div class="float-card card-c">
+          <div><b>0.82 MB</b><small>FAST INSTALL</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll"><span>SCROLL TO DEPLOY</span><i aria-hidden="true"></i></div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <div class="ticker-group">
+        <span>SOLO SURVIVAL</span><i>◆</i><span>DUO OPS</span><i>◆</i><span>1V1 DUEL</span><i>◆</i><span>CUSTOM HANGAR</span><i>◆</i><span>FRIENDS + INVITES</span><i>◆</i><span>LOCAL LEADERBOARD</span><i>◆</i><span>OFFLINE READY</span><i>◆</i><span>NO APP STORE</span><i>◆</i>
+      </div>
+      <div class="ticker-group">
+        <span>SOLO SURVIVAL</span><i>◆</i><span>DUO OPS</span><i>◆</i><span>1V1 DUEL</span><i>◆</i><span>CUSTOM HANGAR</span><i>◆</i><span>FRIENDS + INVITES</span><i>◆</i><span>LOCAL LEADERBOARD</span><i>◆</i><span>OFFLINE READY</span><i>◆</i><span>NO APP STORE</span><i>◆</i>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= GAME ================= -->
+  <section class="section" id="game" aria-labelledby="gameTitle">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="section-num">01</span>
+        <div>
+          <p class="kicker">THE GAME</p>
+          <h2 id="gameTitle">BUILT FOR THE <em>VOID.</em></h2>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-copy" data-reveal>
+          <p class="lead">A small, fast arcade shooter with a proper pilot identity. One interceptor, one escalating sector, and a screen full of things trying to end your run.</p>
+          <p>Dodge, dash and pulse through sector waves of hostile craft. Chain kills to build the multiplier, grab shield and overdrive pickups, and survive long enough to bring down a <b>Harvester</b> boss. Every run is short enough for a queue and sharp enough to chase a new best.</p>
+          <p>The Android build is the <b>full game in a native shell</b>. It links to the PC hub for accounts, friends, leaderboards and live matches when online. With the hub off, the bundled solo game still launches without a signal.</p>
+          <p>No store account. No cloud dependency for solo. The APK, the server and your pilot data all live on this machine.</p>
+        </div>
+
+        <div class="spec-list" data-reveal>
+          <div class="spec"><small>GENRE</small><b>Twin-stick survival</b></div>
+          <div class="spec"><small>PLAYERS</small><b>1 solo / 2 online</b></div>
+          <div class="spec"><small>MODES</small><b>Solo · Duo · 1v1</b></div>
+          <div class="spec"><small>INPUT</small><b>Keys + mouse / touch</b></div>
+          <div class="spec"><small>PLATFORM</small><b>Android 6+ / browser</b></div>
+          <div class="spec"><small>INSTALL</small><b class="cyan"><span data-apk-size>0.82 MB</span> APK</b></div>
+          <div class="spec"><small>ONLINE</small><b>PC hub // same Wi-Fi</b></div>
+          <div class="spec"><small>PROGRESS</small><b>Persistent pilot</b></div>
+        </div>
+      </div>
+
+      <div class="features">
+        <article class="feature" data-reveal>
+          <span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 20l8-4 8 4-8-17Z"/></svg></span>
+          <h3>SURVIVE THE SWARM</h3>
+          <p>Sector waves, elite escorts and Harvester bosses. The threat ladder climbs as the screen fills with fire.</p>
+        </article>
+        <article class="feature" data-reveal>
+          <span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></span>
+          <h3>PHASE &amp; PULSE</h3>
+          <p>Blink through danger with Phase Dash, then clear space with Nova Pulse. Both sit on cooldowns you can feel.</p>
+        </article>
+        <article class="feature" data-reveal>
+          <span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v6c0 4.5 3.4 7.7 8 8 4.6-.3 8-3.5 8-8V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <h3>BUILD YOUR SHIP</h3>
+          <p>Pick a chassis, hull colour, livery glow, emblem and engine trail. Your hangar follows the pilot account.</p>
+        </article>
+        <article class="feature" data-reveal>
+          <span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-1.7a3.6 3.6 0 0 0-3.6-3.6H6.6A3.6 3.6 0 0 0 3 18.3V20M9.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM21 20v-1.7a3.6 3.6 0 0 0-2.7-3.5M16.6 4.2a3.5 3.5 0 0 1 0 6.6"/></svg></span>
+          <h3>SQUAD UP</h3>
+          <p>Add friends, send invites and pull them into a Duo Ops room. One battlefield, shared waves, separate kills.</p>
+        </article>
+        <article class="feature" data-reveal>
+          <span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16M19 4v16M5 12h14M9 7 5 12l4 5M15 7l4 5-4 5"/></svg></span>
+          <h3>SETTLE THE SCORE</h3>
+          <p>1v1 duels run on the same swarm. When the dust clears, the higher score takes the match. A tie is a draw.</p>
+        </article>
+        <article class="feature" data-reveal>
+          <span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10.5 10.5 0 0 1 14 0M8.5 15.5a5.5 5.5 0 0 1 7 0M12 19h.01"/></svg></span>
+          <h3>FLY WITHOUT A SIGNAL</h3>
+          <p>The APK bundles the solo game. No hub, no Wi-Fi, no problem. Launch it and play. Online returns when the hub does.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MODES ================= -->
+  <section class="section" id="modes" aria-labelledby="modesTitle">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="section-num">02</span>
+        <div>
+          <p class="kicker">THREE WAYS TO FLY</p>
+          <h2 id="modesTitle">PICK YOUR <em>MISSION.</em></h2>
+        </div>
+      </div>
+      <p class="section-intro" data-reveal>Solo is always ready. Online modes use the PC hub: one account, one friends list, one shared battlefield.</p>
+
+      <div class="modes">
+        <article class="mode" data-reveal>
+          <div class="mode-top">
+            <span class="mode-num">MODE // 01</span>
+            <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 20l8-4 8 4-8-17Z"/><path d="M12 9v4M12 16h.01"/></svg></span>
+          </div>
+          <span class="players"><i></i> 1 PILOT</span>
+          <h3>SOLO MISSION</h3>
+          <p>Classic survival. Works fully offline after the app has loaded, with or without signing in.</p>
+          <ul>
+            <li>ENDLESS SECTOR WAVES</li>
+            <li>BOSSES + PICKUPS</li>
+            <li>LOCAL BEST SCORE</li>
+          </ul>
+        </article>
+
+        <article class="mode" data-reveal>
+          <div class="mode-top">
+            <span class="mode-num">MODE // 02</span>
+            <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM24 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM8 12h8M12 8v8"/></svg></span>
+          </div>
+          <span class="players"><i></i> 2 PILOTS</span>
+          <h3>DUO OPS</h3>
+          <p>Both ships share one live battlefield, one swarm and one wave progression. Kills are tracked per pilot and both records are saved.</p>
+          <ul>
+            <li>SHARED BATTLEFIELD</li>
+            <li>PER-PILOT SCORE</li>
+            <li>ROOM CODES + INVITES</li>
+          </ul>
+        </article>
+
+        <article class="mode" data-reveal>
+          <div class="mode-top">
+            <span class="mode-num">MODE // 03</span>
+            <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16M19 4v16M5 12h14M9 7 5 12l4 5M15 7l4 5-4 5"/></svg></span>
+          </div>
+          <span class="players"><i></i> 2 PILOTS</span>
+          <h3>1V1 DUEL</h3>
+          <p>Same shared battlefield, separate scores. When the match ends, the higher score wins. A tie is a draw.</p>
+          <ul>
+            <li>HEAD-TO-HEAD SCORING</li>
+            <li>SAME SWARM, SAME ODDS</li>
+            <li>INSTANT REMATCH</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="squad-card" data-reveal>
+        <div>
+          <h3>ONE HUB. YOUR WHOLE SQUAD.</h3>
+          <p>The PC hub keeps every pilot, friend request, room invite and score. Sign in on the phone and your account, ship and record come with you.</p>
+          <div class="chips" aria-label="Social features">
+            <span class="chip">PILOT ACCOUNTS</span>
+            <span class="chip">FRIENDS + REQUESTS</span>
+            <span class="chip">ROOM INVITES</span>
+            <span class="chip">LEADERBOARD</span>
+            <span class="chip">HANGAR SYNC</span>
+          </div>
+        </div>
+        <div class="hub-live is-on" id="hubLive"><i></i> OFFLINE SOLO // ALWAYS READY</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCREENS ================= -->
+  <section class="section" id="screens" aria-labelledby="screensTitle">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="section-num">03</span>
+        <div>
+          <p class="kicker">IN THE COCKPIT</p>
+          <h2 id="screensTitle">REAL <em>CAPTURES.</em></h2>
+        </div>
+      </div>
+      <p class="section-intro" data-reveal>Straight from the current build. Tap any frame to inspect it.</p>
+
+      <div class="shots">
+        <button class="shot shot--wide" type="button" data-full="icons/screenshot-wide.png" data-caption="HARVESTER DOWN // SECTOR 07, WAVE 05" aria-label="View Harvester Down screenshot">
+          <img src="icons/screenshot-wide.png" alt="Boss fight aftermath with the message Harvester Down" width="1200" height="735" loading="lazy">
+          <span class="shot-cap"><span>HARVESTER DOWN // SECTOR 07</span><span class="view">INSPECT <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></span>
+        </button>
+
+        <button class="shot" type="button" data-full="screens/home.jpg?v=2" data-caption="LAUNCH DECK // PILOT READY" aria-label="View launch screen screenshot">
+          <img src="screens/home.jpg?v=2" alt="VOIDSTRIKE launch screen with Play and Quick Solo buttons" width="1200" height="801" loading="lazy">
+          <span class="shot-cap"><span>LAUNCH DECK // PILOT READY</span><span class="view">INSPECT <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></span>
+        </button>
+
+        <button class="shot" type="button" data-full="screens/hangar.jpg?v=4" data-caption="HANGAR // CHASSIS, LIVERY, EMBLEM" aria-label="View hangar screenshot">
+          <img src="screens/hangar.jpg?v=4" alt="VOIDSTRIKE hangar screen showing pilot profile and ship customization" width="1200" height="801" loading="lazy">
+          <span class="shot-cap"><span>HANGAR // CHASSIS + LIVERY</span><span class="view">INSPECT <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></span>
+        </button>
+
+        <button class="shot" type="button" data-full="screens/solo.jpg?v=2" data-caption="SOLO RUN // WAVE 01, HULL 100" aria-label="View solo gameplay screenshot">
+          <img src="screens/solo.jpg?v=2" alt="Solo gameplay with the interceptor, hull bar and phase dash controls" width="1200" height="801" loading="lazy">
+          <span class="shot-cap"><span>SOLO RUN // WAVE 01</span><span class="view">INSPECT <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></span>
+        </button>
+
+        <button class="shot" type="button" data-full="screens/squad.jpg?v=4" data-caption="SQUAD NETWORK // FRIENDS + ROOM INVITES" aria-label="View friends screen screenshot">
+          <img src="screens/squad.jpg?v=4" alt="Squad network screen with friend search and lobby controls" width="1200" height="801" loading="lazy">
+          <span class="shot-cap"><span>SQUAD NETWORK // FRIEND LIST</span><span class="view">INSPECT <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></span>
+        </button>
+      </div>
+      <p class="shot-note">CAPTURED ON THE LOCAL HUB BUILD // 1200 × 800</p>
+    </div>
+  </section>
+
+  <!-- ================= CONTROLS ================= -->
+  <section class="section" id="controls" aria-labelledby="controlsTitle">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="section-num">04</span>
+        <div>
+          <p class="kicker">HOW TO FLY</p>
+          <h2 id="controlsTitle">PICK YOUR <em>INPUT.</em></h2>
+        </div>
+      </div>
+      <p class="section-intro" data-reveal>Keyboard and mouse at the desk. Two thumbs on the phone. The Android app uses the same touch layout as the browser build.</p>
+
+      <div class="controls-grid">
+        <div class="control-panel" data-reveal>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h4M8 8v4M16 10h.01M18 12h.01"/></svg> KEYBOARD + MOUSE</h3>
+          <p class="panel-sub">DESKTOP / BROWSER BUILD</p>
+          <div class="control-list">
+            <div class="control-row"><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span class="action">MOVE / STRAFE</span></div>
+            <div class="control-row"><span class="keys"><kbd>MOUSE</kbd><kbd>SPACE</kbd></span><span class="action"><b>AIM / FIRE</b></span></div>
+            <div class="control-row"><span class="keys"><kbd>SHIFT</kbd></span><span class="action">PHASE DASH</span></div>
+            <div class="control-row"><span class="keys"><kbd>E</kbd></span><span class="action">NOVA PULSE</span></div>
+            <div class="control-row"><span class="keys"><kbd>P</kbd><kbd>ESC</kbd></span><span class="action">PAUSE (SOLO)</span></div>
+            <div class="control-row"><span class="keys"><kbd>M</kbd></span><span class="action">MUTE AUDIO</span></div>
+          </div>
+        </div>
+
+        <div class="control-panel" data-reveal>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg> TOUCH</h3>
+          <p class="panel-sub">ANDROID APP / MOBILE BROWSER</p>
+          <div class="control-list">
+            <div class="control-row"><span class="keys"><kbd>LEFT THUMB</kbd></span><span class="action">MOVE / STRAFE</span></div>
+            <div class="control-row"><span class="keys"><kbd>RIGHT THUMB</kbd></span><span class="action"><b>AIM / FIRE</b></span></div>
+            <div class="control-row"><span class="keys"><kbd>DASH</kbd></span><span class="action">PHASE DASH</span></div>
+            <div class="control-row"><span class="keys"><kbd>PULSE</kbd></span><span class="action">NOVA PULSE</span></div>
+            <div class="control-row"><span class="keys"><kbd>Ⅱ</kbd></span><span class="action">PAUSE (SOLO)</span></div>
+            <div class="control-row"><span class="keys"><kbd>♩</kbd></span><span class="action">MUTE AUDIO</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="systems">
+        <div class="system" data-reveal><span class="s-num">01</span><div><b>PHASE DASH</b><span>A short blink with invulnerability. Get out of the line of fire.</span></div></div>
+        <div class="system" data-reveal><span class="s-num">02</span><div><b>NOVA PULSE</b><span>A radial clear with knockback. Use it when the swarm closes in.</span></div></div>
+        <div class="system" data-reveal><span class="s-num">03</span><div><b>HULL + SHIELD</b><span>Shield cells absorb the first hits. Repair pickups restore hull.</span></div></div>
+        <div class="system" data-reveal><span class="s-num">04</span><div><b>CHAIN KILLS</b><span>Back-to-back kills raise the multiplier and your end score.</span></div></div>
+        <div class="system" data-reveal><span class="s-num">05</span><div><b>HARVESTER</b><span>Sector boss with telegraphed patterns. Break it for a big payout.</span></div></div>
+        <div class="system" data-reveal><span class="s-num">06</span><div><b>PICKUPS</b><span>Shield, repair and overdrive. Overdrive turns your cannon up.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INSTALL ================= -->
+  <section class="install-section" id="install" aria-labelledby="installTitle">
+    <div class="wrap">
+      <div class="install-shell" data-reveal>
+        <div class="install-grid">
+          <div class="install-copy">
+            <p class="kicker">05 // DEPLOY TO ANDROID</p>
+            <h2 id="installTitle">INSTALL THE <em>APP.</em></h2>
+            <p>One signed APK. No store account, no certificate, no browser tab. Tap download, allow the install, and launch straight into the game.</p>
+            <div class="install-meta">
+              <span>ANDROID <b>6.0+</b></span>
+              <span><b data-apk-size>0.82 MB</b> APK</span>
+              <span><b>SIGNED</b> BUILD</span>
+              <span>VERSION <b>1.0.0</b></span>
+              <span><b>OFFLINE</b> SOLO</span>
+            </div>
+            <a class="btn btn-primary btn-xl install-cta" href="VOIDSTRIKE.apk" download="VOIDSTRIKE.apk" data-install>
+              <svg class="dl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
+              <span><b>INSTALL APK</b><small>DOWNLOAD &amp; OPEN THE INSTALLER</small></span>
+              <span class="arrow" aria-hidden="true">↓</span>
+            </a>
+            <a class="direct-link" href="VOIDSTRIKE.apk" download="VOIDSTRIKE.apk">DIRECT FILE // <code>VOIDSTRIKE.apk</code></a>
+            <p class="install-note">Free web mirror. The site and offline solo work with the PC off. Online modes need the PC hub. Install only on your own phone.</p>
+          </div>
+
+          <ol class="steps">
+            <li>
+              <span class="step-num">01</span>
+              <div><b>DOWNLOAD</b><p>Tap <strong>Install APK</strong>. If Chrome asks, choose <strong>Download anyway</strong>.</p></div>
+            </li>
+            <li>
+              <span class="step-num">02</span>
+              <div><b>ALLOW THE INSTALL</b><p>Open the finished download. Android may ask you to allow <strong>Install unknown apps</strong> for Chrome.</p></div>
+            </li>
+            <li>
+              <span class="step-num">03</span>
+              <div><b>INSTALL</b><p>Tap <strong>Install</strong>, then <strong>Open</strong>. If Play Protect appears, choose <strong>More details → Install anyway</strong>.</p></div>
+            </li>
+            <li>
+              <span class="step-num">04</span>
+              <div><b>LAUNCH</b><p>Launch <strong>VOIDSTRIKE</strong>. With the PC hub on, sign in with your pilot. With it off, choose <strong>Play Offline</strong>.</p></div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="install-bottom">
+          <div class="hub-box">
+            <span class="live-dot" aria-hidden="true"></span>
+            <div><small>PC HUB // ONLINE PLAY</small><code id="hubAddress">http://192.168.1.57:7070</code></div>
+            <button class="copy-btn" id="copyHub" type="button">COPY</button>
+          </div>
+          <p>ONLINE PLAY USES THE PC HUB. KEEP THE SERVER WINDOW OPEN AND BOTH DEVICES ON THE SAME WI-FI. THE WEBSITE AND OFFLINE SOLO WORK WITHOUT THE PC. IF THE ADDRESS CHANGES, TAP <b>HUB ADDRESS</b> INSIDE THE APP.</p>
+        </div>
+
+        <div class="faq">
+          <h3>BEFORE YOU INSTALL</h3>
+          <details>
+            <summary>Is this a real Android app, or a shortcut?</summary>
+            <p>It is a real signed APK built from the native Android wrapper in this project. It contains a WebView, the bundled game assets and a launch screen. It is not a browser bookmark or a PWA shortcut.</p>
+          </details>
+          <details>
+            <summary>Why does Chrome warn about the download?</summary>
+            <p>Android warns about any app installed outside the Play Store. This APK is built and signed on this PC. Choose <strong>Download anyway</strong> only if you trust this machine, and install it only on your own device.</p>
+          </details>
+          <details>
+            <summary>What if Play Protect blocks the install?</summary>
+            <p>Open <strong>More details</strong> and choose <strong>Install anyway</strong>. Play Protect has not seen this locally built package before, which is why it appears. You can scan the finished app with Play Protect after installing.</p>
+          </details>
+          <details>
+            <summary>Do I need the PC server to play?</summary>
+            <p>No for solo. The APK bundles the solo game and launches it from <strong>Play Offline</strong> when the hub is unreachable. Accounts, friends, leaderboards, Duo Ops and 1v1 need the hub and both devices on the same Wi-Fi.</p>
+          </details>
+          <details>
+            <summary>The app cannot reach the hub. What now?</summary>
+            <p>Keep the server window open. Run <code>allow-firewall.cmd</code> on the PC and approve the administrator prompt, or allow Node.js through Windows Defender Firewall for Private networks. Set the Wi-Fi network to <strong>Private</strong> if needed. If the PC address changed, open <strong>HUB ADDRESS</strong> on the app launch screen and enter the new <code>http://&lt;LAN-IP&gt;:7070</code>.</p>
+          </details>
+          <details>
+            <summary>How do updates work?</summary>
+            <p>Build a new APK with the same <code>voidstrike.keystore</code>, then download and install it over the old app. Android accepts the update because the signing key matches. Your pilot account stays on the server; the app itself can be replaced safely.</p>
+          </details>
+          <details>
+            <summary>Does it work on iPhone?</summary>
+            <p>No. iPhone cannot install an APK. VOIDSTRIKE's mobile build is Android-only. Use an Android phone and install the APK above.</p>
+          </details>
+        </div>
+
+        <div class="alt-play">
+          <p>FREE WEB MIRROR // THE SITE AND OFFLINE SOLO WORK WITHOUT THE PC.</p>
+          <a href="VOIDSTRIKE.apk">GET THE ANDROID APK &nearr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="icons/icon-192.png" alt="" width="28" height="28">
+        <div><b>VOIDSTRIKE</b><small>NEON TWIN-STICK SURVIVAL // V1.0.0</small></div>
+      </div>
+      <nav class="foot-links" aria-label="Footer links">
+        <a href="#game">THE GAME</a>
+        <a href="#modes">MODES</a>
+        <a href="#screens">SCREENS</a>
+        <a href="#install">INSTALL APK</a>
+        <a href="VOIDSTRIKE.apk">DOWNLOAD APK</a>
+      </nav>
+    </div>
+    <div class="foot-legal">
+      <span>LOCALLY BUILT ANDROID APP // INSTALL ONLY ON YOUR OWN DEVICE</span>
+      <span>ONLINE HUB DATA STAYS ON YOUR PC // © 2026 VOIDSTRIKE</span>
+    </div>
+  </div>
+</footer>
+
+<a class="mobile-install" id="mobileInstall" href="VOIDSTRIKE.apk" download="VOIDSTRIKE.apk">
+  <span><b>VOIDSTRIKE</b><small>ANDROID APK · <span data-apk-size>0.82 MB</span></small></span>
+  <span class="bar-cta">INSTALL ↓</span>
+</a>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot viewer">
+  <div class="lb-inner">
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close screenshot">×</button>
+    <img id="lbImg" src="" alt="">
+    <p id="lbCap"></p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  /* ---- hub address ---- */
+  var HUB_FALLBACK = '192.168.1.57:7070';
+  var hub = HUB_FALLBACK;
+  var hubEl = $('#hubAddress');
+  if (hubEl) hubEl.textContent = 'http://' + hub;
+
+  /* ---- header state ---- */
+  var head = $('#siteHead');
+  function onScrollHead() {
+    if (head) head.classList.toggle('is-scrolled', window.scrollY > 8);
+  }
+  window.addEventListener('scroll', onScrollHead, { passive: true });
+  onScrollHead();
+
+  /* ---- reveal ---- */
+  var reveals = $$('[data-reveal]');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '9999px 0px -7% 0px' });
+    reveals.forEach(function (el) { revealObserver.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---- mobile install bar ---- */
+  var bar = $('#mobileInstall');
+  var installSection = $('#install');
+  function updateBar() {
+    if (!bar) return;
+    var y = window.scrollY || window.pageYOffset;
+    var installTop = installSection ? installSection.getBoundingClientRect().top + y : Infinity;
+    var pastHero = y > Math.min(window.innerHeight * 0.72, 620);
+    var beforeInstall = y < installTop - window.innerHeight * 0.85;
+    bar.classList.toggle('visible', pastHero && beforeInstall);
+  }
+  var barTick = false;
+  window.addEventListener('scroll', function () {
+    if (barTick) return;
+    barTick = true;
+    window.requestAnimationFrame(function () { barTick = false; updateBar(); });
+  }, { passive: true });
+  window.addEventListener('resize', updateBar);
+  updateBar();
+
+  /* ---- live hub status ---- */
+  var hubLive = $('#hubLive');
+  function setHubLive(text, state) {
+    if (!hubLive) return;
+    hubLive.className = 'hub-live' + (state ? ' ' + state : '');
+    hubLive.innerHTML = '<i></i> ' + text;
+  }
+  if (hubLive) setHubLive('OFFLINE SOLO // ALWAYS READY', 'is-on');
+
+  /* ---- real APK size ---- */
+  fetch('VOIDSTRIKE.apk', { method: 'HEAD', cache: 'no-store' })
+    .then(function (res) {
+      if (!res.ok) return;
+      var len = Number(res.headers.get('content-length'));
+      if (!len || !isFinite(len)) return;
+      var size = (len / 1048576).toFixed(2) + ' MB';
+      $$('[data-apk-size]').forEach(function (el) { el.textContent = size; });
+    })
+    .catch(function () {});
+
+  /* ---- copy hub ---- */
+  var toastTimer = 0;
+  function toast(message) {
+    var el = $('#toast');
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add('show');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) {}
+      document.body.removeChild(ta);
+      if (ok) resolve(); else reject(new Error('copy failed'));
+    });
+  }
+  var copyBtn = $('#copyHub');
+  function selectHubText() {
+    if (!hubEl) return;
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(hubEl);
+      var selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    } catch (err) {}
+  }
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      copyText('http://' + hub).then(function () {
+        toast('HUB ADDRESS COPIED');
+      }).catch(function () {
+        selectHubText();
+        toast('ADDRESS SELECTED — COPY MANUALLY');
+      });
+    });
+  }
+
+  /* ---- screenshot lightbox ---- */
+  var lb = $('#lightbox');
+  var lbImg = $('#lbImg');
+  var lbCap = $('#lbCap');
+  var lbClose = $('#lbClose');
+  if (lb && lbImg && lb.showModal) {
+    $$('.shot').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var img = btn.querySelector('img');
+        lbImg.src = btn.getAttribute('data-full') || (img ? img.src : '');
+        lbImg.alt = img ? img.alt : 'VOIDSTRIKE screenshot';
+        if (lbCap) lbCap.textContent = btn.getAttribute('data-caption') || '';
+        lb.showModal();
+        document.body.classList.add('no-scroll');
+        if (lbClose) lbClose.focus();
+      });
+    });
+    if (lbClose) {
+      lbClose.addEventListener('click', function () { lb.close(); });
+    }
+    lb.addEventListener('click', function (event) {
+      if (event.target === lb) lb.close();
+    });
+    lb.addEventListener('close', function () {
+      document.body.classList.remove('no-scroll');
+      lbImg.removeAttribute('src');
+      lbImg.alt = '';
+    });
+  } else {
+    $$('.shot').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        window.open(btn.getAttribute('data-full'), '_blank', 'noopener');
+      });
+    });
+  }
+
+  /* ---- current year ---- */
+  var legal = document.querySelector('.foot-legal span:last-child');
+  if (legal) legal.textContent = legal.textContent.replace('2026', String(new Date().getFullYear()));
+})();
+</script>
+</body>
+</html>
