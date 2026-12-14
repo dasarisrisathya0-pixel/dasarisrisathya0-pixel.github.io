@@ -7,7 +7,7 @@ Static mirror of the VOIDSTRIKE Android install website. It is hosted free on Gi
 - **Game:** neon twin-stick survival with solo, Duo Ops, 1v1 duels, friends and ship customization
 - **Offline:** the APK bundles the full solo game and runs with no server
 - **Online:** accounts and online matches use the VOIDSTRIKE hub on the PC while it is running
-- **Free domain request:** `voidstrike.rweb.site` (PR katorlys/rweb.site#330, pending approval)
+- **Custom domain:** https://voidstrike.rweb.site/ (live; PR katorlys/rweb.site#330 pending merge)
 - **Preview:** https://dasarisrisathya0-pixel.github.io/preview.jpg
 
 The page has no server-side code. It is generated from the main VOIDSTRIKE project by `tools/make-static-site.js` and published from this repository's `main` branch. After `voidstrike.rweb.site` is active, keep a root `CNAME` file containing that domain when regenerating the mirror.
