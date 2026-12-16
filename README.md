@@ -4,10 +4,10 @@ Static mirror of the VOIDSTRIKE Android install website. It is hosted free on Gi
 
 - **Site:** https://voidstrike.rweb.site/
 - **GitHub Pages mirror:** https://dasarisrisathya0-pixel.github.io/ (redirects to the custom domain)
-- **APK:** https://voidstrike.rweb.site/VOIDSTRIKE.apk (857,275 bytes, SHA-256 `606902E9B677A1EB1E3588B37CF6AE8DF656C7BC55849DB056A2FE9BB1E619B5`)
-- **Game:** neon twin-stick survival with solo, Duo Ops, 1v1 duels, friends and ship customization
-- **Offline:** the APK bundles the full solo game and runs with no server
-- **Online:** accounts and online matches use the VOIDSTRIKE hub on the PC while it is running
+- **APK:** https://voidstrike.rweb.site/VOIDSTRIKE.apk (1,021,115 bytes, SHA-256 `F15578CB629085C5504E8A7F948B1D8141FB332D1FBD20184A309E4071DB78BD`, build 1.0.7 / versionCode 8)
+- **Game:** neon twin-stick survival with solo, 2-player Open World co-op (tasks, roles, wingmen, extraction), Duo Ops, 1v1 duels, friends and ship customization
+- **Offline:** the APK bundles the full solo game and solo Open World, and runs with no server
+- **Online:** accounts, Open World co-op, Duo Ops and 1v1 use the VOIDSTRIKE hub on the PC while it is running
 - **Custom domain:** https://voidstrike.rweb.site/ (live; rweb.site PR katorlys/rweb.site#330 merged)
 - **Preview:** https://voidstrike.rweb.site/preview.jpg
 
